@@ -25,7 +25,7 @@
         .score-counter {
             position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
             background: transparent; padding: 5px 15px;
-            font-weight: bold; font-size: 16px; color: #ffffff; line-height: 1.4;
+            font-weight: bold; font-size: 18px; color: #ffffff; line-height: 1.4;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.9), -1px -1px 0 rgba(0,0,0,0.9), 1px -1px 0 rgba(0,0,0,0.9), -1px 1px 0 rgba(0,0,0,0.9), 1px 1px 0 rgba(0,0,0,0.9);
             z-index: 5; text-align: center; min-width: 320px; pointer-events: none;
         }
@@ -39,15 +39,15 @@
         #startModal { display: block; }
         #card { display: none; opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         #card.show { display: block; transform: translate(-50%, -50%) scale(1); opacity: 1; }
-        h1 { color: #ff477e; margin-top: 0; font-size: 22px; }
-        p { color: #4a4a4a; font-size: 14px; line-height: 1.5; margin: 10px 0; text-align: left; }
-        .center-p { text-align: center; font-weight: bold; color: #2c3e50; }
-        .highlight { color: #ff477e; font-weight: bold; font-size: 16px; display: block; margin-top: 12px; margin-bottom: 12px; }
+        h1 { color: #ff477e; margin-top: 0; font-size: 24px; }
+        p { color: #4a4a4a; font-size: 16px; line-height: 1.5; margin: 10px 0; text-align: left; }
+        .center-p { text-align: center; font-weight: bold; color: #2c3e50; font-size: 17px; }
+        .highlight { color: #ff477e; font-weight: bold; font-size: 18px; display: block; margin-top: 12px; margin-bottom: 12px; }
         .family-portraits { display: flex; justify-content: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-        .portrait-box { display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: bold; color: #333; width: 62px; }
+        .portrait-box { display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: bold; color: #333; width: 62px; }
         .canvas-face { background: transparent; margin-bottom: 4px; }
         .action-btn {
-            background: #ff477e; color: white; border: none; padding: 12px 35px; font-size: 16px;
+            background: #ff477e; color: white; border: none; padding: 14px 35px; font-size: 18px;
             font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
             transition: background 0.2s, transform 0.1s; margin-top: 10px; width: 80%;
         }
@@ -65,7 +65,7 @@
         <p><b>Как управлять:</b> Нажимай пальцем на экран смартфона или кликай мышкой на компьютере. Тыква сразу побежит в эту точку.</p>
         <p><b>Твоя миссия:</b><br>
         1. Собрать все праздничные игрушки на лугу.<br>
-        2. Прогнать Крокодила от реки и защитить дом от лесного Медведя!<br>
+        2. Прогнать крокодила от реки и защитить дом от лесного медведя!<br>
         3. Будь внимательнее: один секретный живой сюрприз спрятан за забором, туда можно будет пробраться только после визита косолапого!</p>
         <p class="center-p">Вся надежда на храбрую Тыкву!</p>
         <button class="action-btn" onclick="startGame()">Начать приключение</button>
@@ -82,7 +82,7 @@
         </div>
         <p>Храбрая собака Тыква бесстрашно прогнала дикого медведя и крокодила, защитила жителей и собрала все праздничные игрушки!</p>
         <p>Наша маленькая именинница очень довольна! Папа Алексей и мама Полина крепко её обнимают!</p>
-        <p class="center-p" style="color: #ff477e; font-size: 13px;">Все питомцы и лесные жители дружно присоединяются к поздравлениям нашей маленькой именинницы!</p>
+        <p class="center-p" style="color: #ff477e; font-size: 15px;">Все питомцы и лесные жители дружно присоединяются к поздравлениям нашей маленькой именинницы!</p>
         <span class="highlight">Ура! Главный праздник на улице Луговой, дом 3, в деревне Никольские Хутора! 🎂🎈</span>
         <button class="action-btn" onclick="restartGame()">Играть заново</button>
     </div>
@@ -120,7 +120,6 @@ const toyTypes = ['car', 'bunny', 'bear', 'frog'];
 
 let crocExpelled = false;
 let bearExpelled = false;
-
 const player = {
     x: canvas.width / 2 + 30,
     y: canvas.height - 180,
@@ -135,14 +134,16 @@ const world = {
     car: { x: canvas.width - 110, y: 150, w: 75, h: 35 },
     fenceX: 140,
     isFenceBroken: false,
-    brokenFenceY: 0
+    brokenFenceY: 0,
+    brokenFenceHeightRange: 60, // Высота прохода
+    debris: [] // Сюда сохраняются обломки забора
 };
 
 const bear = {
     name: 'Медведь', x: 20, y: canvas.height - 40, w: 55, h: 40,
     isActive: false, isScared: false, facingLeft: false, 
     escapeX: 200, escapeY: -50,
-    targetX: world.fenceX + 40, targetY: canvas.height / 2 + 60
+    targetX: world.fenceX + 40, targetY: canvas.height - 180 // Направляется строго к нижней части забора
 };
 
 const crocodile = {
@@ -152,8 +153,8 @@ const crocodile = {
 };
 
 const cats = [
-    { name: 'Кот Оскар', x: world.fenceX + 50, y: canvas.height / 2 - 20, type: 'oskar', isScared: false, facingLeft: false, escapeX: world.fenceX + 50, escapeY: canvas.height / 2 - 20 },
-    { name: 'Кошка Марсельеза', x: canvas.width - 140, y: canvas.height / 2 + 150, type: 'marse', isScared: false, facingLeft: true, escapeX: canvas.width - 140, escapeY: canvas.height / 2 + 150 }
+    { name: 'Оскар', x: world.fenceX + 50, y: canvas.height / 2 - 20, type: 'oskar', isScared: false, facingLeft: false, escapeX: world.fenceX + 50, escapeY: canvas.height / 2 - 20 },
+    { name: 'Марсельеза', x: canvas.width - 140, y: canvas.height / 2 + 150, type: 'marse', isScared: false, facingLeft: true, escapeX: canvas.width - 140, escapeY: canvas.height / 2 + 150 }
 ];
 
 const obstacles = [
@@ -167,7 +168,6 @@ const fishes = [
     { x: 180, y: 55, speed: -0.6, size: 10 },
     { x: 320, y: 25, speed: 0.7, size: 11 }
 ];
-
 const grassPatches = [];
 const flowersPatches = [];
 for (let i = 0; i < 15; i++) {
@@ -190,23 +190,35 @@ function generateGifts() {
         let gy = Math.random() * (canvas.height - (world.riverHeight + 120)) + (world.riverHeight + 100);
         let tooClose = false;
         obstacles.forEach(obs => { if (Math.sqrt((gx - obs.x)**2 + (gy - obs.y)**2) < obs.r + 25) tooClose = true; });
-        cats.forEach(cat => { if (Math.sqrt((gx - cat.x)**2 + (gy - cat.y)**2) < 45) tooClose = true; });
+        cats.forEach(cat => { if (Math.sqrt((cat.x - gx)**2 + (cat.y - gy)**2) < 45) tooClose = true; });
         gifts.forEach(g => { if (Math.sqrt((gx - g.x)**2 + (gy - g.y)**2) < 40) tooClose = true; });
         if (!tooClose) {
             gifts.push({ x: gx, y: gy, size: 20, type: toyTypes[gifts.length % 4], collected: false, color: `hsl(${(gifts.length * 75) % 360}, 95%, 60%)` });
         }
     }
-    gifts.push({ x: 40, y: canvas.height / 2 + 80, size: 22, type: 'frog', collected: false, color: '#2ecc71', jumpTimer: 0, jumpYOffset: 0 });
+    // Секретная лягушка за забором подвинута ближе к проходу (с x:40 на x:65)
+    gifts.push({ x: 65, y: canvas.height / 2 + 80, size: 22, type: 'frog', collected: false, color: '#2ecc71', jumpTimer: 0, jumpYOffset: 0 });
 }
 generateGifts();
+
 const setTarget = (clientX, clientY) => {
     if (gameOver || !isGameActive) return;
     const rect = canvas.getBoundingClientRect();
     let tx = clientX - rect.left; let ty = clientY - rect.top;
-    if (!world.isFenceBroken && tx < world.fenceX + 15) { tx = world.fenceX + 15; }
+    
+    // Проверка забора при кликах/тапах в обе стороны
+    if (player.x >= world.fenceX && tx < world.fenceX) {
+        if (!world.isFenceBroken || ty < world.brokenFenceY - world.brokenFenceHeightRange || ty > world.brokenFenceY + world.brokenFenceHeightRange) {
+            tx = world.fenceX + 15;
+        }
+    }
+    if (player.x < world.fenceX && tx >= world.fenceX) {
+        if (!world.isFenceBroken || ty < world.brokenFenceY - world.brokenFenceHeightRange || ty > world.brokenFenceY + world.brokenFenceHeightRange) {
+            tx = world.fenceX - 15;
+        }
+    }
     player.targetX = tx; player.targetY = ty;
 };
-
 // Блокировка системных жестов на смартфонах
 canvas.addEventListener('touchstart', (e) => {
     if (e.touches && e.touches.length > 0) { setTarget(e.touches[0].clientX, e.touches[0].clientY); }
@@ -252,6 +264,7 @@ function playBarkSound() {
 }
 
 function startGame() { document.getElementById('startModal').style.display = 'none'; isGameActive = true; }
+
 function updateEngine() {
     if (!isGameActive) return;
     animFrame++; updateEffects(); if (gameOver) return;
@@ -259,13 +272,22 @@ function updateEngine() {
     if (dist > 5) {
         let nextX = player.x + (dx / dist) * player.speed; let nextY = player.y + (dy / dist) * player.speed; let canMove = true;
         obstacles.forEach(obs => { if (Math.sqrt((nextX - obs.x)**2 + (nextY - obs.y)**2) < obs.r + 14) { canMove = false; } });
+        // Жесткая двухсторонняя блокировка перемещения Тыквы через забор
+        if (player.x >= world.fenceX && nextX < world.fenceX) {
+            if (!world.isFenceBroken || player.y < world.brokenFenceY - world.brokenFenceHeightRange || player.y > world.brokenFenceY + world.brokenFenceHeightRange) canMove = false;
+        }
+        if (player.x < world.fenceX && nextX >= world.fenceX) {
+            if (!world.isFenceBroken || player.y < world.brokenFenceY - world.brokenFenceHeightRange || player.y > world.brokenFenceY + world.brokenFenceHeightRange) canMove = false;
+        }
+
         if (canMove) { player.x = nextX; player.y = nextY; } else { player.x += (dx / dist) * (player.speed * 0.3); }
         player.isMoving = true; player.facingLeft = dx < 0;
     } else { player.isMoving = false; }
 
-    let minX = world.isFenceBroken ? 22 : world.fenceX + 22;
-    if (player.x < minX) player.x = minX; if (player.y < world.riverHeight + 65) player.y = world.riverHeight + 65;
-    if (player.y > canvas.height - 65) player.y = canvas.height - 65; if (player.x > canvas.width - 30) player.x = canvas.width - 30;
+    if (player.y < world.riverHeight + 65) player.y = world.riverHeight + 65;
+    if (player.y > canvas.height - 65) player.y = canvas.height - 65; 
+    if (player.x > canvas.width - 30) player.x = canvas.width - 30;
+    if (player.x < 22) player.x = 22;
 
     fishes.forEach(fish => { fish.x += fish.speed; if (fish.x > canvas.width + 30 && fish.speed > 0) fish.x = -30; if (fish.x < -30 && fish.speed < 0) fish.x = canvas.width + 30; });
 
@@ -281,7 +303,21 @@ function updateEngine() {
             let bDx = bear.targetX - bear.x; let bDy = bear.targetY - bear.y; let bDist = Math.sqrt(bDx * bDx + bDy * bDy);
             if (bDist > 5) { bear.facingLeft = bDx < 0; bear.x += (bDx / bDist) * 1.1; bear.y += (bDy / bDist) * 1.1; } else { bear.targetX = world.house.x - 20; bear.targetY = world.house.y + 110; }
         }
-        if (!world.isFenceBroken && bear.x >= world.fenceX) { world.isFenceBroken = true; world.brokenFenceY = bear.y; }
+        
+        // Медведь ломает забор строго внизу в момент пересечения
+        if (!world.isFenceBroken && bear.x >= world.fenceX) { 
+            world.isFenceBroken = true; 
+            world.brokenFenceY = bear.y; 
+            for(let d=0; d<8; d++) {
+                world.debris.push({
+                    x: world.fenceX + (Math.random() * 40 - 20),
+                    y: world.brokenFenceY + (Math.random() * 50 - 25),
+                    w: Math.random() * 5 + 4,
+                    h: Math.random() * 16 + 10,
+                    angle: Math.random() * Math.PI
+                });
+            }
+        }
         if (Math.sqrt((bear.x - player.x)**2 + (bear.y - player.y)**2) < 120 && !bear.isScared) { bear.isScared = true; playBarkSound(); bear.escapeX = canvas.width / 2; bear.escapeY = -60; }
         if (bear.isScared) {
             let eDx = bear.escapeX - bear.x; let eDy = bear.escapeY - bear.y; let eDist = Math.sqrt(eDx * eDx + eDy * eDy);
@@ -296,9 +332,31 @@ function updateEngine() {
         gifts.forEach(gift => { if (!gift.collected && Math.sqrt((cat.x - gift.x)**2 + (cat.y - gift.y)**2) < 45) { isThreatNear = true; threatX = gift.x; threatY = gift.y; } });
         if (isThreatNear && !cat.isScared) {
             cat.isScared = true; let ang = Math.atan2(cat.y - threatY, cat.x - threatX); cat.escapeX = cat.x + Math.cos(ang) * 90; cat.escapeY = cat.y + Math.sin(ang) * 90;
-            let startLimitX = world.isFenceBroken ? 25 : world.fenceX + 30; if (cat.escapeX < startLimitX) cat.escapeX = startLimitX + 20; if (cat.escapeX > canvas.width - 30) cat.escapeX = canvas.width - 60; if (cat.escapeY < world.riverHeight + 70) cat.escapeY = world.riverHeight + 90; if (cat.escapeY > canvas.height - 40) cat.escapeY = canvas.height - 70;
+            
+            let startLimitX = world.fenceX + 30;
+            if (world.isFenceBroken && cat.escapeY >= world.brokenFenceY - world.brokenFenceHeightRange && cat.escapeY <= world.brokenFenceY + world.brokenFenceHeightRange) {
+                startLimitX = 25;
+            }
+            if (cat.escapeX < startLimitX) cat.escapeX = startLimitX + 20; 
+            if (cat.escapeX > canvas.width - 30) cat.escapeX = canvas.width - 60; 
+            if (cat.escapeY < world.riverHeight + 70) cat.escapeY = world.riverHeight + 90; 
+            if (cat.escapeY > canvas.height - 40) cat.escapeY = canvas.height - 70;
         }
-        if (cat.isScared) { let eDx = cat.escapeX - cat.x; let eDy = cat.escapeY - cat.y; let eDist = Math.sqrt(eDx * eDx + eDy * eDy); if (eDist > 5) { cat.facingLeft = eDx < 0; cat.x += (eDx / eDist) * 2.2; cat.y += (eDy / eDist) * 2.2; } else { cat.isScared = false; } }
+        if (cat.isScared) { 
+            let eDx = cat.escapeX - cat.x; let eDy = cat.escapeY - cat.y; let eDist = Math.sqrt(eDx * eDx + eDy * eDy); 
+            let nextCatX = cat.x + (eDx / eDist) * 2.2;
+            let canCatMove = true;
+            
+            // Двухсторонняя проверка забора для бегущих котиков
+            if (cat.x >= world.fenceX && nextCatX < world.fenceX) {
+                if (!world.isFenceBroken || cat.y < world.brokenFenceY - world.brokenFenceHeightRange || cat.y > world.brokenFenceY + world.brokenFenceHeightRange) canCatMove = false;
+            }
+            if (cat.x < world.fenceX && nextCatX >= world.fenceX) {
+                if (!world.isFenceBroken || cat.y < world.brokenFenceY - world.brokenFenceHeightRange || cat.y > world.brokenFenceY + world.brokenFenceHeightRange) canCatMove = false;
+            }
+            
+            if (eDist > 5 && canCatMove) { cat.facingLeft = eDx < 0; cat.x = nextCatX; cat.y += (eDy / eDist) * 2.2; } else { cat.isScared = false; } 
+        }
     });
     gifts.forEach(gift => {
         if (gift.type === 'frog' && !gift.collected) { gift.jumpTimer++; if (gift.jumpTimer % 45 === 0) { gift.jumpYOffset = gift.jumpYOffset === 0 ? -12 : 0; } }
@@ -309,6 +367,7 @@ function checkVictoryCondition() { if (score === totalGifts && bearExpelled && c
 function playWinTrumpets() { try { let AudioContext = window.AudioContext || window.webkitAudioContext; if (!AudioContext) return; let audioCtx = new AudioContext(); [261.63, 329.63, 392.00, 523.25].forEach((freq, index) => { let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain(); osc.type = 'triangle'; osc.frequency.value = freq; gain.gain.setValueAtTime(0.15, audioCtx.currentTime + index * 0.15); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + index * 0.15 + 0.5); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(audioCtx.currentTime + index * 0.15); osc.stop(audioCtx.currentTime + index * 0.15 + 0.5); }); } catch(e) {} }
 function triggerVictoryEffects() { for (let i = 0; i < 4; i++) { setTimeout(() => { let cx = Math.random() * canvas.width; let cy = Math.random() * (canvas.height / 2); for (let j = 0; j < 35; j++) { fireworks.push({ x: cx, y: cy, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, color: `hsl(${Math.random() * 360}, 100%, 60%)`, alpha: 1 }); } }, i * 350); } for (let i = 0; i < 70; i++) { confetti.push({ x: Math.random() * canvas.width, y: -20, vx: (Math.random() - 0.5) * 2, vy: Math.random() * 3 + 2, w: Math.random() * 6 + 4, h: Math.random() * 6 + 4, color: `hsl(${Math.random() * 360}, 100%, 50%)`, rotation: Math.random() * Math.PI }); } }
 function updateEffects() { for (let i = fireworks.length - 1; i >= 0; i--) { let f = fireworks[i]; f.x += f.vx; f.y += f.vy; f.alpha -= 0.015; if (f.alpha <= 0) fireworks.splice(i, 1); } if (gameOver) { confetti.forEach(c => { c.x += c.vx; c.y += c.vy; c.rotation += 0.05; if (c.y > canvas.height) { c.y = -10; c.x = Math.random() * canvas.width; } }); } }
+
 function drawEngine() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#55b755'; ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -330,7 +389,7 @@ function drawEngine() {
         }
         ctx.stroke();
     }
-    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = 'bold 11px Arial'; ctx.textAlign = 'left'; ctx.fillText('Река Нара', 15, 25);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = 'bold 13px Arial'; ctx.textAlign = 'left'; ctx.fillText('Река Нара', 15, 25);
 
     fishes.forEach(fish => {
         ctx.save(); ctx.translate(fish.x, fish.y); if (fish.speed < 0) ctx.scale(-1, 1);
@@ -345,23 +404,44 @@ function drawEngine() {
         ctx.fillStyle = '#f1c40f'; ctx.fillRect(crocodile.size - 16, -6, 2.5, 2.5); ctx.fillStyle = '#145a32';
         for (let s = -20; s < crocodile.size - 25; s += 8) { ctx.beginPath(); ctx.moveTo(s, -6); ctx.lineTo(s + 3, -11); ctx.lineTo(s + 6, -6); ctx.fill(); }
         let crocTail = Math.sin(animFrame * 0.1) * 4; ctx.strokeStyle = '#1e8449'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-25, 0); ctx.quadraticCurveTo(-36, -4 + crocTail, -31, 6); ctx.stroke(); ctx.restore();
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#145a32'; ctx.lineWidth = 2.5; ctx.font = 'bold 11px Arial'; ctx.textAlign = 'center'; ctx.strokeText(crocodile.name, crocodile.x, crocodile.y - 15); ctx.fillText(crocodile.name, crocodile.x, crocodile.y - 15);
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#145a32'; ctx.lineWidth = 2.5; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center'; ctx.strokeText(crocodile.name, crocodile.x, crocodile.y - 15); ctx.fillText(crocodile.name, crocodile.x, crocodile.y - 15);
     }
-
-    ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 4;
-    for (let fY_pos = world.riverHeight; fY_pos < canvas.height; fY_pos += 16) {
-        if (world.isFenceBroken && fY_pos >= world.brokenFenceY - 25 && fY_pos <= world.brokenFenceY + 25) {
-            if (fY_pos % 32 === 0) { ctx.save(); ctx.translate(world.fenceX - 8, fY_pos); ctx.rotate(Math.PI / 3.5); ctx.fillStyle = '#8d6e63'; ctx.fillRect(-2, -5, 4, 10); ctx.restore(); }
+    // ВЫСОКОКАЧЕСТВЕННЫЙ РЕАЛИСТИЧНЫЙ ЗАБОР С ТЕНЯМИ И БАЛКАМИ
+    for (let fY_pos = world.riverHeight; fY_pos < canvas.height; fY_pos += 18) {
+        if (world.isFenceBroken && fY_pos >= world.brokenFenceY - world.brokenFenceHeightRange && fY_pos <= world.brokenFenceY + world.brokenFenceHeightRange) {
             continue; 
         }
-        ctx.beginPath(); ctx.moveTo(world.fenceX, fY_pos); ctx.lineTo(world.fenceX, fY_pos + 12); ctx.stroke();
-        ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.moveTo(world.fenceX - 3, fY_pos); ctx.lineTo(world.fenceX, fY_pos - 4); ctx.lineTo(world.fenceX + 3, fY_pos); ctx.fill();
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(world.fenceX + 3, fY_pos + 2, 10, 15);
+        ctx.fillStyle = '#8d6e63'; ctx.fillRect(world.fenceX, fY_pos, 10, 15);
+        ctx.fillStyle = '#6d4c41'; ctx.fillRect(world.fenceX + 2, fY_pos, 1, 15); ctx.fillRect(world.fenceX + 7, fY_pos, 1, 15);
+        ctx.fillStyle = '#8d6e63';
+        ctx.beginPath(); ctx.moveTo(world.fenceX, fY_pos); ctx.lineTo(world.fenceX + 5, fY_pos - 4); ctx.lineTo(world.fenceX + 10, fY_pos); ctx.closePath(); ctx.fill();
+        ctx.restore();
+    }
+
+    ctx.fillStyle = '#5d4037';
+    if (!world.isFenceBroken) {
+        ctx.fillRect(world.fenceX - 2, world.riverHeight, 4, canvas.height - world.riverHeight);
+    } else {
+        ctx.fillRect(world.fenceX - 2, world.riverHeight, 4, (world.brokenFenceY - world.brokenFenceHeightRange) - world.riverHeight);
+        ctx.fillRect(world.fenceX - 2, world.brokenFenceY + world.brokenFenceHeightRange, 4, canvas.height - (world.brokenFenceY + world.brokenFenceHeightRange));
+    }
+
+    if (world.isFenceBroken) {
+        world.debris.forEach(deb => {
+            ctx.save(); ctx.translate(deb.x, deb.y); ctx.rotate(deb.angle);
+            ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(-deb.w/2 + 2, -deb.h/2 + 2, deb.w, deb.h);
+            ctx.fillStyle = '#8d6e63'; ctx.fillRect(-deb.w/2, -deb.h/2, deb.w, deb.h);
+            ctx.fillStyle = '#6d4c41'; ctx.fillRect(-deb.w/2 + 1, -deb.h/2, 1, deb.h);
+            ctx.restore();
+        });
     }
 
     let h = world.house; ctx.fillStyle = '#d35400'; ctx.fillRect(h.x, h.y, h.w, h.h);
     ctx.fillStyle = '#f1c40f'; ctx.fillRect(h.x + 15, h.y + 65, 30, 30); ctx.fillRect(h.x + 65, h.y + 65, 30, 30); ctx.fillRect(h.x + 15, h.y + 20, 30, 30); ctx.fillRect(h.x + 65, h.y + 20, 30, 30);
     ctx.fillStyle = '#2c3e50'; ctx.fillRect(h.x, h.y + 55, h.w, 4); ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.moveTo(h.x - 15, h.y); ctx.lineTo(h.x + h.w / 2, h.y - 45); ctx.lineTo(h.x + h.w + 15, h.y); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#2c3e50'; ctx.lineWidth = 2; ctx.font = 'italic bold 11px Arial'; ctx.textAlign = 'right'; ctx.strokeText('Деревня Никольские Хутора', canvas.width - 15, h.y + h.h + 18); ctx.fillText('Деревня Никольские Хутора', canvas.width - 15, h.y + h.h + 18); ctx.strokeText('Улица Луговая, дом 3', canvas.width - 15, h.y + h.h + 32); ctx.fillText('Улица Луговая, дом 3', canvas.width - 15, h.y + h.h + 32);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#2c3e50'; ctx.lineWidth = 2; ctx.font = 'italic bold 13px Arial'; ctx.textAlign = 'right'; ctx.strokeText('Деревня Никольские Хутора', canvas.width - 15, h.y + h.h + 20); ctx.fillText('Деревня Никольские Хутора', canvas.width - 15, h.y + h.h + 20); ctx.strokeText('Улица Луговая, дом 3', canvas.width - 15, h.y + h.h + 36); ctx.fillText('Улица Луговая, дом 3', canvas.width - 15, h.y + h.h + 36);
 
     let car = world.car; ctx.fillStyle = '#ffffff'; ctx.fillRect(car.x, car.y, car.w, car.h - 10); ctx.fillRect(car.x + 12, car.y - 12, car.w - 24, 15); ctx.fillStyle = '#34495e'; ctx.fillRect(car.x + 16, car.y - 9, 18, 10); ctx.fillRect(car.x + 38, car.y - 9, 18, 10); ctx.fillStyle = '#111111'; ctx.beginPath(); ctx.arc(car.x + 18, car.y + car.h - 10, 8, 0, Math.PI * 2); ctx.arc(car.x + car.w - 18, car.y + car.h - 10, 8, 0, Math.PI * 2); ctx.fill();
 
@@ -377,9 +457,8 @@ function drawEngine() {
         ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(22, -10, 13, 0, Math.PI*2); ctx.fill();
         ctx.beginPath(); ctx.arc(15, -23, 5, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(28, -23, 5, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(24, -12, 1.5, 0, Math.PI*2); ctx.fill(); ctx.fillRect(32, -10, 4, 4); ctx.restore();
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#5c4033'; ctx.lineWidth = 2.5; ctx.font = 'bold 11px Arial'; ctx.textAlign = 'center'; ctx.strokeText(bear.name, bear.x, bear.y - 38); ctx.fillText(bear.name, bear.x, bear.y - 38);
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#5c4033'; ctx.lineWidth = 2.5; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center'; ctx.strokeText(bear.name, bear.x, bear.y - 38); ctx.fillText(bear.name, bear.x, bear.y - 38);
     }
-
     cats.forEach(cat => {
         ctx.save(); ctx.translate(cat.x, cat.y); if (cat.facingLeft) ctx.scale(-1, 1);
         let catTail = Math.sin(animFrame * 0.15) * 4;
@@ -401,16 +480,15 @@ function drawEngine() {
         ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(cat.type === 'marse' ? -22 : -13, 4); ctx.quadraticCurveTo(cat.type === 'marse' ? -32 : -22, -2 + catTail, cat.type === 'marse' ? -28 : -18, -12); ctx.stroke();
         if (cat.type === 'marse') { ctx.fillStyle = '#ff477e'; ctx.beginPath(); ctx.moveTo(10, -2); ctx.lineTo(5, -6); ctx.lineTo(5, 2); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(10, -2); ctx.lineTo(15, -6); ctx.lineTo(15, 2); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.arc(10, -2, 2, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#2c3e50'; ctx.lineWidth = 2; ctx.font = 'bold 10px Arial'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#2c3e50'; ctx.lineWidth = 2.5; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center';
         ctx.strokeText(cat.name, cat.x, cat.y - (cat.type === 'marse' ? 26 : 20)); ctx.fillText(cat.name, cat.x, cat.y - (cat.type === 'marse' ? 26 : 20));
     });
-    // 9. ПОДАРКИ (Игрушки двора и Живая Лягушка в лесу)
+
     gifts.forEach((gift) => {
         if (!gift.collected) {
             ctx.save(); 
             let yOffset = gift.type === 'frog' ? (gift.jumpYOffset || 0) : 0;
             ctx.translate(gift.x, gift.y + yOffset); ctx.fillStyle = gift.color;
-            
             if (gift.type === 'car') { 
                 ctx.fillRect(-12, -4, 24, 9); ctx.fillRect(-8, -10, 16, 7); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-7, 5, 4, 0, Math.PI*2); ctx.arc(7, 5, 4, 0, Math.PI*2); ctx.fill();
             } else if (gift.type === 'bunny') { 
@@ -428,7 +506,6 @@ function drawEngine() {
         }
     });
 
-    // 10. СОБАКА ТЫКВА
     ctx.save(); ctx.translate(player.x, player.y); if (player.facingLeft) ctx.scale(-1, 1);
     ctx.fillStyle = '#8a5a36'; ctx.fillRect(-18, -9, 36, 18); ctx.fillStyle = '#ffffff'; ctx.fillRect(6, -9, 10, 18); 
     ctx.fillStyle = '#8a5a36'; ctx.beginPath(); ctx.arc(16, -11, 10, 0, Math.PI*2); ctx.fill(); ctx.fillRect(18, -10, 10, 8); 
@@ -440,8 +517,8 @@ function drawEngine() {
     let tailWave = player.isMoving ? Math.sin(animFrame * 0.5) * 8 : Math.sin(animFrame * 0.1) * 3;
     ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-18, -4); ctx.quadraticCurveTo(-26, -10 + tailWave, -22, -1); ctx.stroke(); ctx.restore();
 
-    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#8a5a36'; ctx.lineWidth = 2.5; ctx.font = 'bold 11px Arial'; ctx.textAlign = 'center';
-    ctx.strokeText('Собака Тыква', player.x, player.y - 32); ctx.fillText('Собака Тыква', player.x, player.y - 32);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#8a5a36'; ctx.lineWidth = 2.5; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center';
+    ctx.strokeText('Тыква', player.x, player.y - 32); ctx.fillText('Тыква', player.x, player.y - 32);
 
     fireworks.forEach(f => {
         ctx.save(); ctx.globalAlpha = f.alpha; ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -450,8 +527,6 @@ function drawEngine() {
         ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rotation); ctx.fillStyle = c.color; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore();
     });
 }
-
-// ВЫСОКОДЕТАЛИЗИРОВАННЫЕ ПОРТРЕТЫ СЕМЬИ ДЛЯ ОТКРЫТКИ
 function drawPortraits() {
     let b = document.getElementById('pBaby').getContext('2d'); b.clearRect(0,0,60,60);
     b.fillStyle = '#ffdbac'; b.beginPath(); b.arc(30, 32, 14, 0, Math.PI*2); b.fill(); 
@@ -484,7 +559,6 @@ function drawPortraits() {
     d.fillStyle = '#fff'; d.beginPath(); d.arc(25, 26, 0.5, 0, Math.PI*2); d.arc(37, 26, 0.5, 0, Math.PI*2); d.fill();
     d.fillStyle = '#111'; d.beginPath(); d.moveTo(27, 31); d.lineTo(33, 31); d.lineTo(30, 34); d.closePath(); d.fill(); 
 
-    // СЕРО-БЕЛЫЙ ОСКАР НА ПОРТРЕТЕ
     let o = document.getElementById('pOskar').getContext('2d'); o.clearRect(0,0,60,60);
     o.fillStyle = '#bdc3c7'; o.beginPath(); o.arc(30, 32, 13, 0, Math.PI*2); o.fill();
     o.beginPath(); o.moveTo(17, 24); o.lineTo(18, 12); o.lineTo(25, 23); o.fill(); o.beginPath(); o.moveTo(43, 24); o.lineTo(42, 12); o.lineTo(35, 23); o.fill(); 
@@ -511,13 +585,14 @@ function showEndCard() {
 
 function restartGame() {
     score = 0; bearExpelled = false; crocExpelled = false; world.isFenceBroken = false;
+    world.debris = []; 
     document.getElementById('score').innerText = score;
     gameOver = false; fireworks.length = 0; confetti.length = 0;
     document.getElementById('card').classList.remove('show');
     setTimeout(() => { document.getElementById('card').style.display = 'none'; }, 500);
     player.x = canvas.width / 2 + 30; player.y = canvas.height - 180;
     player.targetX = player.x; player.targetY = player.y;
-    bear.x = 20; bear.y = canvas.height - 40; bear.isScared = false; bear.isActive = false; bear.targetX = world.fenceX + 40; bear.targetY = canvas.height / 2 + 60;
+    bear.x = 20; bear.y = canvas.height - 40; bear.isScared = false; bear.isActive = false; bear.targetX = world.fenceX + 40; bear.targetY = canvas.height - 180;
     crocodile.x = crocodile.startX; crocodile.y = crocodile.startY; crocodile.isScared = false;
     generateGifts();
 }
@@ -527,3 +602,4 @@ gameLoop();
 </script>
 </body>
 </html>
+
